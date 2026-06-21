@@ -1,0 +1,105 @@
+<svg width="900" height="480" xmlns="http://www.w3.org/2000/svg" style="font-family: 'Segoe UI', system-ui, sans-serif;">
+  <defs>
+    <marker id="arr" markerWidth="8" markerHeight="6" refX="7" refY="3" orient="auto">
+      <polygon points="0 0, 8 3, 0 6" fill="#6e7681"/>
+    </marker>
+    <marker id="arr-ai" markerWidth="8" markerHeight="6" refX="7" refY="3" orient="auto">
+      <polygon points="0 0, 8 3, 0 6" fill="#0969da"/>
+    </marker>
+  </defs>
+
+  <!-- Background -->
+  <rect width="900" height="480" fill="#0d1117"/>
+
+  <!-- Title -->
+  <text x="450" y="42" text-anchor="middle" fill="#e6edf3" font-size="21" font-weight="700">Deterministic Legal Cost Calculator</text>
+  <text x="450" y="66" text-anchor="middle" fill="#8b949e" font-size="13">Rules Engine — AI assists rule authoring · Deterministic execution in production</text>
+
+  <!-- PRODUCTION PATH label -->
+  <text x="450" y="100" text-anchor="middle" fill="#238636" font-size="11" font-weight="600">── PRODUCTION CALCULATION PATH ──</text>
+
+  <!-- Row 1: production flow -->
+  <!-- Pending Cases (blue) -->
+  <rect x="40" y="115" width="130" height="52" rx="8" fill="#1f6feb" opacity="0.9"/>
+  <text x="105" y="136" text-anchor="middle" fill="#ffffff" font-size="12" font-weight="600">Pending Cases</text>
+  <text x="105" y="154" text-anchor="middle" fill="#cae8ff" font-size="10">PostgreSQL Batch</text>
+
+  <line x1="170" y1="141" x2="193" y2="141" stroke="#6e7681" stroke-width="1.5" marker-end="url(#arr)"/>
+
+  <!-- Field Normalizer (orange) -->
+  <rect x="195" y="115" width="130" height="52" rx="8" fill="#e36209" opacity="0.9"/>
+  <text x="260" y="136" text-anchor="middle" fill="#ffffff" font-size="12" font-weight="600">Field Normalizer</text>
+  <text x="260" y="154" text-anchor="middle" fill="#ffd8b5" font-size="10">Amounts / Dates / IDs</text>
+
+  <line x1="325" y1="141" x2="348" y2="141" stroke="#6e7681" stroke-width="1.5" marker-end="url(#arr)"/>
+
+  <!-- Rules Registry (green) -->
+  <rect x="350" y="115" width="140" height="52" rx="8" fill="#238636" opacity="0.9"/>
+  <text x="420" y="136" text-anchor="middle" fill="#ffffff" font-size="12" font-weight="600">Approved Rules</text>
+  <text x="420" y="154" text-anchor="middle" fill="#aff5b4" font-size="10">Versioned by Jurisdiction</text>
+
+  <line x1="490" y1="141" x2="513" y2="141" stroke="#6e7681" stroke-width="1.5" marker-end="url(#arr)"/>
+
+  <!-- Deterministic Calculator (green) -->
+  <rect x="515" y="115" width="140" height="52" rx="8" fill="#238636" opacity="0.9"/>
+  <text x="585" y="136" text-anchor="middle" fill="#ffffff" font-size="12" font-weight="600">Deterministic Calc</text>
+  <text x="585" y="154" text-anchor="middle" fill="#aff5b4" font-size="10">Decimal Precision</text>
+
+  <line x1="655" y1="141" x2="678" y2="141" stroke="#6e7681" stroke-width="1.5" marker-end="url(#arr)"/>
+
+  <!-- PostgreSQL (purple) -->
+  <rect x="680" y="115" width="140" height="52" rx="8" fill="#8250df" opacity="0.9"/>
+  <text x="750" y="136" text-anchor="middle" fill="#ffffff" font-size="12" font-weight="600">PostgreSQL</text>
+  <text x="750" y="154" text-anchor="middle" fill="#e2c5fc" font-size="10">Value + Status + Audit</text>
+
+  <!-- AI RULE AUTHORING PATH label -->
+  <text x="450" y="210" text-anchor="middle" fill="#0969da" font-size="11" font-weight="600">── AI-ASSISTED RULE AUTHORING (offline, not in production path) ──</text>
+
+  <!-- Row 2: AI rule generation path -->
+  <!-- AI Generator (blue) -->
+  <rect x="40" y="225" width="130" height="52" rx="8" fill="#0969da" opacity="0.9"/>
+  <text x="105" y="246" text-anchor="middle" fill="#ffffff" font-size="12" font-weight="600">OpenAI / Gemini</text>
+  <text x="105" y="264" text-anchor="middle" fill="#cae8ff" font-size="10">Rule Candidate Gen</text>
+
+  <line x1="170" y1="251" x2="193" y2="251" stroke="#0969da" stroke-width="1.5" stroke-dasharray="4,3" marker-end="url(#arr-ai)"/>
+
+  <!-- AST Validator (orange) -->
+  <rect x="195" y="225" width="130" height="52" rx="8" fill="#e36209" opacity="0.9"/>
+  <text x="260" y="246" text-anchor="middle" fill="#ffffff" font-size="12" font-weight="600">AST Validator</text>
+  <text x="260" y="264" text-anchor="middle" fill="#ffd8b5" font-size="10">Contract Enforcement</text>
+
+  <line x1="325" y1="251" x2="348" y2="251" stroke="#0969da" stroke-width="1.5" stroke-dasharray="4,3" marker-end="url(#arr-ai)"/>
+
+  <!-- Reference Comparator (orange) -->
+  <rect x="350" y="225" width="140" height="52" rx="8" fill="#e36209" opacity="0.9"/>
+  <text x="420" y="246" text-anchor="middle" fill="#ffffff" font-size="12" font-weight="600">Reference Comparator</text>
+  <text x="420" y="264" text-anchor="middle" fill="#ffd8b5" font-size="10">Benchmark Cases</text>
+
+  <!-- arrow up to Rules Registry (promotion) -->
+  <path d="M 490 251 Q 490 195 490 170" fill="none" stroke="#0969da" stroke-width="1.5" stroke-dasharray="4,3" marker-end="url(#arr-ai)"/>
+  <text x="497" y="215" fill="#0969da" font-size="10">promote</text>
+
+  <!-- Rejected path -->
+  <rect x="515" y="225" width="130" height="52" rx="8" fill="#161b22" stroke="#da3633" stroke-width="1.5"/>
+  <text x="580" y="246" text-anchor="middle" fill="#f85149" font-size="12" font-weight="600">Rejected</text>
+  <text x="580" y="264" text-anchor="middle" fill="#8b949e" font-size="10">Contract Violation</text>
+  <line x1="325" y1="240" x2="513" y2="240" stroke="#da3633" stroke-width="1" stroke-dasharray="3,3"/>
+  <text x="412" y="234" fill="#da3633" font-size="9" text-anchor="middle">invalid</text>
+
+  <!-- Results breakdown -->
+  <rect x="40" y="328" width="820" height="52" rx="8" fill="#161b22" stroke="#30363d" stroke-width="1.5"/>
+  <text x="450" y="349" text-anchor="middle" fill="#e6edf3" font-size="12" font-weight="600">Result Record per Case</text>
+  <text x="450" y="368" text-anchor="middle" fill="#8b949e" font-size="11">jurisdiction_code · rule_version · calculated_value · status · observations · input_fields_snapshot</text>
+
+  <!-- Legend -->
+  <rect x="60" y="418" width="12" height="12" rx="2" fill="#238636"/>
+  <text x="78" y="428" fill="#8b949e" font-size="11">Production Path</text>
+  <rect x="190" y="418" width="12" height="12" rx="2" fill="#0969da"/>
+  <text x="208" y="428" fill="#8b949e" font-size="11">AI Authoring (offline)</text>
+  <rect x="360" y="418" width="12" height="12" rx="2" fill="#e36209"/>
+  <text x="378" y="428" fill="#8b949e" font-size="11">Validation Gates</text>
+  <rect x="480" y="418" width="12" height="12" rx="2" fill="#8250df"/>
+  <text x="498" y="428" fill="#8b949e" font-size="11">Storage</text>
+
+  <text x="840" y="465" text-anchor="end" fill="#30363d" font-size="10">ManaraMarcelo / deterministic-legal-cost-calculator</text>
+</svg>
